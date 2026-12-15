@@ -1,0 +1,60 @@
+OAuth, session, provider mocks, approval, 30 concurrent decisions passed
+10000 approval sequences passed
+1000 PKCE challenges and six mocked Supabase exchanges passed.
+Device cap, repeat sign-in, removal, stale status, note isolation and draft-only checks passed
+Three of 100 competing registrations admitted
+Mock album and private upload checks passed, including decline, tampering and reuse
+1000 synthetic eligibility sets passed
+Manual, Smart, Trusted, Business, duplicate suppression, pause, expiry, secondary sender, voice and image mocks passed
+HTML references, unique IDs and desktop ZIP passed
+249 locations, 189 national entries, 5046 subdivisions, 33 regional records. Lookup and source consistency passed.
+1000 simulated number commands, contact, emergency previews and social draft passed. No real calls.
+320 640 interface logic and 2000 drag positions passed
+390 844 interface logic and 2000 drag positions passed
+412 915 interface logic and 2000 drag positions passed
+768 1024 interface logic and 2000 drag positions passed
+1440 900 interface logic and 2000 drag positions passed
+Link, message and delivery cases passed
+Promotions, no-reply addresses and ordinary messages passed
+Follow-up, editing, sender selection, refusal and business preview passed
+Asia/Kolkata
+Simulated speech command cases passed {
+  local: 100,
+  alert: 100,
+  busy: 100,
+  event: 100,
+  sms: 100,
+  whatsapp: 100,
+  send: 100,
+  reply: 100,
+  invalid: 100,
+  secret: 100
+}
+America/New_York
+Simulated speech command cases passed {
+  local: 100,
+  alert: 100,
+  busy: 100,
+  event: 100,
+  sms: 100,
+  whatsapp: 100,
+  send: 100,
+  reply: 100,
+  invalid: 100,
+  secret: 100
+}
+Europe/London
+Simulated speech command cases passed {
+  local: 100,
+  alert: 100,
+  busy: 100,
+  event: 100,
+  sms: 100,
+  whatsapp: 100,
+  send: 100,
+  reply: 100,
+  invalid: 100,
+  secret: 100
+}
+Java syntax passed
+No real calls or messages. Browser rendering, live providers, SQL execution, Android builds and physical devices unverified.
