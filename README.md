@@ -2,6 +2,8 @@
 
 This is source code for a single-process pilot. Start the server. Opening Jerry.html directly will not load the app. No GitHub credentials are needed by users.
 
+[Deploy on Streamlit Community Cloud](STREAMLIT.md)
+
 ## Sign-in and download
 
 Start with [SETUP.md](SETUP.md). Use Google through Supabase for sign-in. The server generates a small launcher ZIP after sign-in. The standalone preview only demonstrates the sign-in design and local directory.

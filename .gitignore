@@ -11,3 +11,5 @@ build/
 *.keystore
 
 *.sqlite3*
+
+.streamlit/secrets.toml

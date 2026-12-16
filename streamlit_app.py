@@ -1,0 +1,32 @@
+"""Run with streamlit run streamlit_app.py from the repository root."""
+import os
+import streamlit as st
+from starlette.middleware import Middleware
+from starlette.routing import Match
+
+# Load Cloud secrets before the FastAPI configuration is evaluated.
+try:
+    for name in ('JERRY_ORIGIN','SUPABASE_URL','SUPABASE_PUBLISHABLE_KEY',
+                 'JERRY_OWNER_EMAIL','GOOGLE_CLIENT_ID','GOOGLE_CLIENT_SECRET','OPENAI_API_KEY'):
+        if name in st.secrets:
+            os.environ[name] = str(st.secrets[name])
+except FileNotFoundError:
+    pass
+
+import server
+
+
+class JerryRoutes:
+    """Keep Streamlit health checks and its own UI available during setup."""
+    def __init__(self, app):
+        self.app = app
+
+    async def __call__(self, scope, receive, send):
+        if scope['type'] == 'http' and os.getenv('JERRY_ORIGIN'):
+            for route in server.app.routes:
+                if route.matches(scope)[0] == Match.FULL:
+                    return await server.app(scope, receive, send)
+        return await self.app(scope, receive, send)
+
+
+app = st.App('streamlit_setup.py', middleware=[Middleware(JerryRoutes)])
