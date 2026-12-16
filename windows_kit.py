@@ -17,7 +17,7 @@ js=js.replace("'SIGNED IN • '+user.email","'OFFLINE PREVIEW'").replace('btn.di
 preview=preview.replace('src="cloud.js"','src="offline.js"')
 preview=preview.replace('<meta charset=utf-8>',"""<meta charset=utf-8><meta http-equiv="Content-Security-Policy" content="connect-src 'none'; object-src 'none'; form-action 'none'">""")
 with zipfile.ZipFile(root.parent/'Jerry-Windows-Test.zip','w',zipfile.ZIP_DEFLATED) as z:
- for name in ['Start Jerry.cmd','Try Bubble.cmd','local-settings.example.toml','requirements.txt','streamlit_app.py','streamlit_setup.py','signin.py','registry.py','rules.py','server.py','bubble.pyw','Jerry.html','Download.html','icon.svg','icon192.png','icon512.png','manifest.webmanifest','SETUP.md','supabase/migrations/001_profiles.sql','licenses/iso-codes.txt','licenses/LGPL-2.1','emergency-sources.md']+[f.name for ext in ['*.js','*.css'] for f in root.glob(ext)]:
+ for name in ['Start Jerry.cmd','start_local.py','local_apps.py','requirements-local.txt','Try Bubble.cmd','local-settings.example.toml','requirements.txt','streamlit_app.py','streamlit_setup.py','signin.py','registry.py','rules.py','server.py','bubble.pyw','Jerry.html','Download.html','icon.svg','icon192.png','icon512.png','manifest.webmanifest','SETUP.md','supabase/migrations/001_profiles.sql','licenses/iso-codes.txt','licenses/LGPL-2.1','emergency-sources.md']+[f.name for ext in ['*.js','*.css'] for f in root.glob(ext)]:
   z.write(root/name,'Jerry/'+name)
  z.writestr('Jerry/Preview.html',preview)
  z.writestr('Jerry/offline.js',js)

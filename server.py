@@ -117,10 +117,12 @@ async def launch_desktop():
 
 @app.get('/download')
 async def download():
+    return HTMLResponse(shortcut(),headers={'Content-Disposition':'attachment; filename="Open-Jerry.html"'})
+
+def shortcut():
     from urllib.parse import unquote
     data=(root/'Download.html').read_text(encoding='utf-8').split('data:text/html;charset=utf-8,',1)[1].split('"',1)[0]
-    return HTMLResponse(unquote(data).replace('http://127.0.0.1:8765',origin),
-        headers={'Content-Disposition':'attachment; filename="Open-Jerry.html"'})
+    return unquote(data).replace('http://127.0.0.1:8765',origin)
 
 @app.get('/connect/login')
 async def start_login(req:Request,next_page:str='/Jerry.html'):
@@ -621,7 +623,7 @@ async def desktop(req:Request):
     from fastapi.responses import Response
     stream=io.BytesIO()
     with zipfile.ZipFile(stream,'w',zipfile.ZIP_DEFLATED) as z:
-        z.writestr('Jerry/Open-Jerry.html','<!doctype html><meta charset=utf-8><title>Jerry</title><meta http-equiv="refresh" content="0;url='+origin+'/start"><a href="'+origin+'/start">Sign in to Jerry</a>')
+        z.writestr('Jerry/Open-Jerry.html',shortcut())
         z.writestr('Jerry/Jerry.pyw',(root/'bubble.pyw').read_text(encoding='utf-8').replace('JERRY_SITE',origin))
         z.writestr('Jerry/README.txt','Open Open-Jerry.html to sign in again. For the draggable desktop bubble, run Jerry.pyw with Python 3 and Tk. Right-click the bubble to quit. The server must be reachable at '+origin+'. No login data is bundled.')
     return Response(stream.getvalue(),media_type='application/zip',headers={'Content-Disposition':'attachment; filename="Jerry-desktop.zip"'})

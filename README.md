@@ -1,12 +1,16 @@
 # Jerry · Local Windows assistant
 
 1. Download the GitHub ZIP and extract the whole folder. Use Python 3.12 with pip.
-2. Double-click **Start Jerry.cmd** and keep the window open. The first launch installs packages into a private virtual environment. Open http://127.0.0.1:8765 if the browser does not open.
+2. Double-click **Start Jerry.cmd** and keep the window open. The first launch installs packages into a private virtual environment. Wait for **Jerry is ready**. Open http://127.0.0.1:8765 if your browser does not open. The Windows launcher runs FastAPI directly. Streamlit remains optional.
 3. On **Download.html**, click **Download Jerry**. You can also open this page directly from the folder. The browser saves **Open-Jerry.html**, a small shortcut with no credentials.
-4. Open that file in Downloads. Choose **Continue with Google**. First-time owners need to configure [Supabase](SETUP.md) first. After sign-in, **Jerry.html** opens the chat. The shortcut requires the server to be running.
+4. Open the newly downloaded file in Downloads. Replace any old shortcut. Choose **Continue with Google**. First-time owners need to configure [Supabase](SETUP.md) first. After sign-in, **Jerry.html** opens the chat. The shortcut requires the server to be running.
 5. Try “open calculator” or “remind me to study in 10 minutes”. Review the request and choose Allow or Decline. Windows app launches also ask for confirmation on the desktop. Calculator, Notepad and Paint are supported when installed. Use **Try Bubble.cmd** for the floating shortcut. Press Ctrl+C in the server window to stop.
 
 The server runs on this computer only. Google authentication, optional AI and connected services require internet access. GitHub is only for downloading code. A local browser session cannot control arbitrary apps, access every conversation or run unrestricted commands. Local mode requires individual permission for each mailbox read and send. Background email rules are disabled locally.
+
+### If the browser says the site cannot be reached
+
+Start Jerry.cmd in the newly extracted folder. A shortcut alone cannot start a local server. Wait for the ready message. If the port is busy, close an older Jerry server window and try again. If Python setup fails, check the installation message and your internet connection. If the browser blocks the shortcut’s local check, use the manual sign-in link after the server is ready. Keep credentials private.
 
 [Manual local launch instructions](STREAMLIT.md)
 
