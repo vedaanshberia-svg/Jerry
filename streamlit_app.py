@@ -4,7 +4,7 @@ import streamlit as st
 from starlette.middleware import Middleware
 from starlette.routing import Match
 
-# Load Cloud secrets before the FastAPI configuration is evaluated.
+# Load local settings before the FastAPI configuration is evaluated.
 try:
     for name in ('JERRY_ORIGIN','SUPABASE_URL','SUPABASE_PUBLISHABLE_KEY',
                  'JERRY_OWNER_EMAIL','GOOGLE_CLIENT_ID','GOOGLE_CLIENT_SECRET','OPENAI_API_KEY'):

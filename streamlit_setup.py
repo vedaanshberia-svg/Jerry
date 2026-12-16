@@ -8,5 +8,5 @@ st.title('Jerry')
 st.subheader('One more step before sign-in')
 st.write('The server is running. The owner needs to connect the site address and Google sign-in through Supabase.')
 with st.expander('Setup for the site owner'):
-    st.write('Open App settings → Secrets and set JERRY_ORIGIN to this site’s HTTPS address without a trailing slash. Add SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY, then restart the app.')
-    st.write('Follow STREAMLIT.md in the project for the Google redirect settings. Keep credentials out of the repository.')
+    st.write('Follow STREAMLIT.md to set the local address in PowerShell and restart Jerry.')
+    st.write('See SETUP.md for Google sign-in. Keep credentials out of the repository.')

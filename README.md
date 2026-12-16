@@ -2,7 +2,7 @@
 
 This is source code for a single-process pilot. Start the server. Opening Jerry.html directly will not load the app. No GitHub credentials are needed by users.
 
-[Deploy on Streamlit Community Cloud](STREAMLIT.md)
+[Run locally with Streamlit](STREAMLIT.md)
 
 ## Sign-in and download
 
