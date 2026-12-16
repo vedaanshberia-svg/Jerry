@@ -15,6 +15,9 @@ echo Installing Jerry's Python packages. The first run needs internet.
 ".venv\Scripts\python.exe" -m pip install -r requirements.txt
 if errorlevel 1 goto failed
 :launch
+set "JERRY_LOCAL_APPS=1"
+if not exist ".streamlit" mkdir ".streamlit"
+if not exist ".streamlit\secrets.toml" copy /Y "local-settings.example.toml" ".streamlit\secrets.toml" >nul
 echo Keep this window open. Press Ctrl+C to stop Jerry.
 echo Open http://127.0.0.1:8765 if your browser does not open.
 ".venv\Scripts\python.exe" -m streamlit run streamlit_app.py --server.address=127.0.0.1 --server.port=8765 --server.headless=false --browser.serverAddress=127.0.0.1 --browser.gatherUsageStats=false

@@ -37,6 +37,11 @@ async def main():
         await post('poll',code=409)
         await decide(base,'decline')
         await post('poll',code=409)
+        for mode in ('Smart','Trusted','Business'):
+            await decide(dict(base,mode=mode),code=403)
+        assert not sent and not s.active(session)
+        # Existing non-local deployments have a separate policy.
+        s.secure=True
         await decide(dict(base,mode='Business',topic='availability'),code=400)
         await decide(dict(base,mode='Smart',sender='no sending',reply='Never send',topic='draft only'))
         preview=await post('poll')
@@ -60,6 +65,7 @@ async def main():
         for url,mime,data in (('/speech','audio/webm',b'voice'),('/vision','application/octet-stream',b'\x89PNG\r\n\x1a\n')):
             r=await c.post(url,content=data,headers={'Content-Type':mime})
             assert r.status_code==200,r.text
+        s.secure=False
         for url in ('/','/install','/assets/studio.js','/assets/studio.css'):
             assert (await c.get(url)).status_code==200
     print('Manual, Smart, Trusted, Business, duplicate suppression, pause, expiry, secondary sender, voice and image mocks passed')

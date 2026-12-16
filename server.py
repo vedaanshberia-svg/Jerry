@@ -80,26 +80,53 @@ def set_cookie(r,name,v,seconds):
     r.set_cookie(name,v,max_age=seconds,secure=secure,httponly=True,samesite='lax')
 
 import signin
+def landing(sign_in=False):
+    page=(root/'Download.html').read_text(encoding='utf-8')
+    for name in ('manifest.webmanifest','icon.svg','signin.css','regions.js','phone.js'):
+        page=page.replace('='+name+'>','=/assets/'+name+'>')
+    if sign_in:
+        action=('<a class="google" href="/connect/login"><b>G</b>Continue with Google</a>' if signin.configured()
+                else '<p class="setup">Set up Google sign-in once. Follow SETUP.md, edit .streamlit/secrets.toml in your Jerry folder and restart Jerry.</p>')
+        page=page.split('<!--welcome-->')[0]+('<h1>Sign in to Jerry</h1><p>Use your Google account to open your chat.</p>'
+            +action+'<small>Sign-in through Supabase · Up to three devices</small>')+page.split('<!--endwelcome-->')[1]
+    else:
+        page=re.sub(r'href="data:text/html;[^"]+"','href="/download"',page)
+        page=page.replace('http://127.0.0.1:8765/start','/start')
+    return HTMLResponse(page)
+
+@app.get('/install')
+@app.get('/Download.html')
+async def install():
+    return landing()
+
 @app.get('/')
 async def home(req:Request):
-    if req.cookies.get(cookie) in sessions and registry.valid(sessions[req.cookies[cookie]],req.cookies.get(cookie+'device','')):
-        return FileResponse(root/'Jerry.html')
-    return login_page('/')
+    try:session(req)
+    except HTTPException:return landing()
+    return FileResponse(root/'Jerry.html')
 
-def login_page(next_page):
-    action=('<a class="google" href="/connect/login?next_page='+next_page+'"><b>G</b>Continue with Google</a>' if signin.configured()
-            else '<p class="setup">Sign-in is not configured yet. The site owner needs to connect Supabase.</p>')
-    return HTMLResponse((root/'login.html').read_text().replace('<!--action-->',action))
+@app.get('/Jerry.html')
+async def chat(req:Request):
+    try:session(req)
+    except HTTPException:return landing(True)
+    return FileResponse(root/'Jerry.html')
 
 @app.get('/start')
 async def launch_desktop():
-    return login_page('/')
+    return landing(True)
+
+@app.get('/download')
+async def download():
+    from urllib.parse import unquote
+    data=(root/'Download.html').read_text(encoding='utf-8').split('data:text/html;charset=utf-8,',1)[1].split('"',1)[0]
+    return HTMLResponse(unquote(data).replace('http://127.0.0.1:8765',origin),
+        headers={'Content-Disposition':'attachment; filename="Open-Jerry.html"'})
 
 @app.get('/connect/login')
-async def start_login(req:Request,next_page:str='/'):
+async def start_login(req:Request,next_page:str='/Jerry.html'):
     check(req.headers.get('sec-fetch-site','same-origin') in ('same-origin','none'),403)
     check(signin.configured(),503,'Supabase is not configured.')
-    check(next_page in ('/','/download','/install'))
+    check(next_page in ('/','/Jerry.html','/desktop','/install'))
     check(len(flows)<500,429)
     nonce,verifier=key(),key()
     flows[nonce]=dict(sid=None,until=time.time()+600,purpose='supabase',verifier=verifier,next=next_page)
@@ -126,6 +153,10 @@ async def finish_login(req:Request,code:str=''):
     set_cookie(response,cookie+'device',proof,94608000)
     set_cookie(response,cookie,sid,int(expires-time.time()))
     return response
+
+@app.get('/local-entry.js')
+async def local_entry():
+    return FileResponse(root/'local-entry.js',media_type='text/javascript')
 
 @app.get('/assets/{name}')
 async def asset(name:str):
@@ -458,12 +489,14 @@ def audit(s,text):
     del log[30:]
 
 def active(s):
+    if not secure:return None
     r=s.get('rule')
     if not r or r['expires']<=time.time() or r['left']<=0:return None
     return r
 
 def activate(s,a):
     mode=a['mode']
+    check(secure or mode=='Manual',403,'Local Jerry requires approval for every action.')
     check(mode in ('Manual','Smart','Trusted','Business'))
     if mode=='Manual':
         s.pop('rule',None)
@@ -580,24 +613,19 @@ async def speech(req:Request):
         data={'model':'gpt-4o-mini-transcribe','language':'en'})
     return {'text':result.get('text','')[:700]}
 
-@app.get('/download')
-async def download(req:Request):
+@app.get('/desktop')
+async def desktop(req:Request):
     try:session(req)
-    except HTTPException:return login_page('/download')
+    except HTTPException:return landing(True)
     import io,zipfile
     from fastapi.responses import Response
     stream=io.BytesIO()
     with zipfile.ZipFile(stream,'w',zipfile.ZIP_DEFLATED) as z:
         z.writestr('Jerry/Open-Jerry.html','<!doctype html><meta charset=utf-8><title>Jerry</title><meta http-equiv="refresh" content="0;url='+origin+'/start"><a href="'+origin+'/start">Sign in to Jerry</a>')
-        z.writestr('Jerry/Jerry.pyw',(root/'bubble.pyw').read_text().replace('JERRY_SITE',origin))
+        z.writestr('Jerry/Jerry.pyw',(root/'bubble.pyw').read_text(encoding='utf-8').replace('JERRY_SITE',origin))
         z.writestr('Jerry/README.txt','Open Open-Jerry.html to sign in again. For the draggable desktop bubble, run Jerry.pyw with Python 3 and Tk. Right-click the bubble to quit. The server must be reachable at '+origin+'. No login data is bundled.')
     return Response(stream.getvalue(),media_type='application/zip',headers={'Content-Disposition':'attachment; filename="Jerry-desktop.zip"'})
 
-@app.get('/install')
-async def install(req:Request):
-    try:session(req)
-    except HTTPException:return login_page('/install')
-    return FileResponse(root/'install.html')
 @app.post('/vision')
 async def vision(req:Request):
     _,s=session(req)

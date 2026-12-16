@@ -21,12 +21,12 @@ try:
                 page.set_default_timeout(3500)
                 errors=[]
                 page.on('pageerror',lambda e:errors.append(str(e)))
-                page.goto(s.origin)
+                page.goto(s.origin+'/start')
                 page.locator('summary').click()
                 page.select_option('#region','IN')
                 assert 'Continue with Google' in page.locator('a.google').inner_text()
                 context.add_cookies([dict(name=s.cookie+"device",url=s.origin,value=proof),dict(name=s.cookie,url=s.origin,value=sid)])
-                page.reload()
+                page.goto(s.origin+'/Jerry.html')
                 page.wait_for_selector('#connect button')
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),w
                 page.fill('#q','open gmail')

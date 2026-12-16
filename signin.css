@@ -9,3 +9,11 @@ p{color:#645d75;margin:12px 0 24px}
 small,footer{font-size:13px;color:#655d76}small{display:block;margin:12px 0 28px}
 details{text-align:left;border-block:1px solid #eee8f6;padding:14px 0;font-size:14px}summary{cursor:pointer;font-weight:600}
 select{font:inherit;width:100%;margin:4px 0 12px;padding:10px;background:#faf8ff;border:1px solid #ded8e8;border-radius:10px;color:inherit}label{display:block;margin-top:12px}#directory{white-space:pre-line}footer{margin-top:20px}a{color:#573594}
+main img{animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-5px) rotate(6deg)}}
+@media(prefers-reduced-motion:reduce){main img{animation:none}}
+.google span{font-size:22px;line-height:1}
+.google:focus-visible,.skip:focus-visible{outline:3px solid #8358df;outline-offset:4px}
+.hint{font-size:14px;margin-bottom:10px}
+.skip{display:inline-block;font-weight:600;margin-bottom:22px;text-decoration:none}
+.skip:hover{text-decoration:underline}

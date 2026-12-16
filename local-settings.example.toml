@@ -1,0 +1,6 @@
+# In .streamlit/secrets.toml, remove the leading # on the two settings
+# below and replace the examples with your project's real values.
+# SUPABASE_URL = "https://your-project-ref.supabase.co"
+# SUPABASE_PUBLISHABLE_KEY = "sb_publishable_replace_me"
+# Optional personal AI and Google API settings are described in SETUP.md.
+# Never put a service role key or database password here.

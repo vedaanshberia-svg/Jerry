@@ -25,7 +25,9 @@ for configured in (False,True):
                 print(r.status_code,r.text[:80])
                 assert r.status_code==200
                 if configured:
-                    for path in ['/','/download','/start','/install']:
+                    assert 'Download Jerry' in r.text
+                    assert 'Open-Jerry.html' in client.get('/download').headers['content-disposition']
+                    for path in ['/start','/Jerry.html','/desktop']:
                         assert 'Continue with Google' in client.get(path).text
                     assert client.get('/me').status_code==401
                     assert client.get('/assets/regions.js').status_code==200

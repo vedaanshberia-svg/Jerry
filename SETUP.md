@@ -1,4 +1,4 @@
-# Jerry 8 setup
+# Jerry on localhost
 
 ## 1. One Supabase project
 
@@ -12,12 +12,9 @@ In Supabase Authentication → URL Configuration set the site URL to your Jerry 
 
 ## 3. Start Jerry
 
-Use env.example as a checklist. In PowerShell set the environment for the terminal that starts the server.
+On Windows, double-click **Start Jerry.cmd** in the extracted folder. On first launch it copies local-settings.example.toml to .streamlit/secrets.toml without overwriting any existing file. Edit the copy in Notepad. Remove the # from the two Supabase settings, replace the examples with your project URL and publishable key, save and restart Jerry. Never upload this file. Environment variables also work.
 
-    $env:SUPABASE_URL="https://YOURPROJECT.supabase.co"
-    $env:SUPABASE_PUBLISHABLE_KEY="YOUR_PUBLISHABLE_KEY"
-
-On macOS or Linux use export NAME="value" for each variable. Follow README.md for Python installation and launch. The root, /download and /install require a Jerry session. Opening /start displays sign-in again. A downloaded desktop launcher needs the original server running. Use a shared HTTPS server for multiple devices. GitHub hosts source code only.
+Open http://127.0.0.1:8765 and choose Download Jerry. Open Open-Jerry.html in Downloads. It points to /start on this computer. That page always prompts for Google sign-in. After successful authentication the browser opens /Jerry.html. The optional desktop bubble ZIP is available after sign-in under More.
 
 ## 4. Optional integrations
 

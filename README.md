@@ -1,19 +1,16 @@
-# Jerry 8 • Google-only assistant
+# Jerry · Local Windows assistant
 
-This is source code for a single-process pilot. Start the server. Opening Jerry.html directly will not load the app. No GitHub credentials are needed by users.
+1. Download the GitHub ZIP and extract the whole folder. Use Python 3.12 with pip.
+2. Double-click **Start Jerry.cmd** and keep the window open. The first launch installs packages into a private virtual environment. Open http://127.0.0.1:8765 if the browser does not open.
+3. On **Download.html**, click **Download Jerry**. You can also open this page directly from the folder. The browser saves **Open-Jerry.html**, a small shortcut with no credentials.
+4. Open that file in Downloads. Choose **Continue with Google**. First-time owners need to configure [Supabase](SETUP.md) first. After sign-in, **Jerry.html** opens the chat. The shortcut requires the server to be running.
+5. Try “open calculator” or “remind me to study in 10 minutes”. Review the request and choose Allow or Decline. Windows app launches also ask for confirmation on the desktop. Calculator, Notepad and Paint are supported when installed. Use **Try Bubble.cmd** for the floating shortcut. Press Ctrl+C in the server window to stop.
 
-[Run locally with Streamlit](STREAMLIT.md)
+The server runs on this computer only. Google authentication, optional AI and connected services require internet access. GitHub is only for downloading code. A local browser session cannot control arbitrary apps, access every conversation or run unrestricted commands. Local mode requires individual permission for each mailbox read and send. Background email rules are disabled locally.
 
-## Sign-in and download
-
-Start with [SETUP.md](SETUP.md). Use Google through Supabase for sign-in. The server generates a small launcher ZIP after sign-in. The standalone preview only demonstrates the sign-in design and local directory.
+[Manual local launch instructions](STREAMLIT.md)
 
 Save a voice name and email address in Write. Type “Send an invitation to Sam” and provide the topic when asked. Approve sharing the topic with OpenAI. Change the result, choose the desired Gmail sender and review the final email. To switch senders, connect the second Google account under Inbox before composing. The second grant is send-only for this session. It does not change the primary Google account, inbox or automation identity. Sender selection is shown before sending. Do not put secrets into the website, source or repository.
-
-### Four Gmail modes
-Manual starts with no polling. Connect the required permissions first, then choose Modes. Approving Smart authorises periodic reading and external AI drafting from eligible Gmail snippets, with sending left to the user. Trusted matches one approved email address and one selected exact question type. Business matches an opening-hours or pricing question from eligible senders. Both use a single approved public text, explicitly marked automated. Never enter confidential text. There is no open-ended AI sending.
-
-Automatic modes scan up to 15 recent unread messages per poll, approximately once a minute while the tab is open, for up to 30 minutes or six actions, whichever comes first. Filtering may miss messages. Template sending requires a plain text message with a recognised question, a passing aligned domain check and no detected mailing list, reply chain or sensitive flag. This cannot verify a person's identity. One automated attempt per sender per account per day. Duplicate prevention uses a hashed identifier with a 24-hour window. Ineligible messages can be reviewed. The Pause all button stops future polls and automatic replies across the same account. In-flight requests cannot be recalled. Log out or pause when leaving a shared machine. No commercial deployment until provider access, privacy, retention and operational controls have been reviewed.
 
 ### Tools and limitations
 Ask a question, translate into English, remember a tone, save one command shortcut, undo the last local reminder-list edit or hear a local briefing about reminders and open orders. These preferences use browser storage. The history shows selected session actions. For recording, approve the microphone, stop within 30 seconds, then approve transcription. Check the returned words before submitting. Speech and screenshot tools use the configured OpenAI API key and may incur charges. Only upload non-sensitive content. The standard microphone uses browser speech recognition.
@@ -23,7 +20,7 @@ Use Devices to request one of six supported websites on a second connected devic
 The emergency directory is incomplete. There is no live verification of local emergency services. Use a phone directly for emergencies.
 
 ### Test commands
-Run python checks.py, python device_checks.py, python rule_checks.py, python upload_checks.py and python package_checks.py. Run each .cjs file using Node. See test-results-v8.txt for mock test coverage. The browser and Android device checks are separate. The hosted desktop ZIP excludes development tests and live configuration.
+Run python checks.py, python device_checks.py, python rule_checks.py, python upload_checks.py and python package_checks.py. Run each .cjs file using Node. See test-results-local.txt for mock test coverage. The browser and Android device checks are separate. The hosted desktop ZIP excludes development tests and live configuration.
 
 ## Start locally
 1. Install Python 3.12. In the extracted directory run the commands below (use python3 on macOS).
@@ -88,7 +85,7 @@ Open the signed-in web app. Tap the orb, approve one microphone use and speak in
 - Say today, tomorrow, a weekday, or use YYYY-MM-DD followed by “at 6 pm” or “at 18:00”. Check time zones. Use the manual date picker for unsupported wording. The parser uses patterns and dates may be misinterpreted.
 - The Android notification utility is separate. Its reply field can use keyboard dictation if your keyboard supports it. No always-on wake word or silent sending.
 
-Run node command-checks.cjs for 1,000 simulated transcript cases per time zone. The tests substitute a DOM, speech recogniser and provider responses. They do not test audio quality, network credentials, real messages or physical devices. See test-results-v8.txt.
+Run node command-checks.cjs for 1,000 simulated transcript cases per time zone. The tests substitute a DOM, speech recogniser and provider responses. They do not test audio quality, network credentials, real messages or physical devices. See test-results-local.txt.
 
 ## Version 5 • three connected profiles
 Use a single HTTPS deployment and one persistent SQLite database for all devices. Set JERRY_DB to a private writable path outside the web root. Default is .jerry-devices.sqlite3 in the server user's home. Keep one worker. Separate local installations have separate limits. This limits registrations for a verified Google account by browser profile, not physical hardware, downloads or the separate offline Android utility.

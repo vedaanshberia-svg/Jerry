@@ -1,6 +1,6 @@
 async function api(path,data){
  const r=await fetch('/'+path,data?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}:{})
- if(r.status===401)location.replace('/')
+ if(r.status===401)location.replace('/start')
  const j=await r.json()
  if(!r.ok)throw Error(j.detail||'Request failed')
  return j
@@ -60,9 +60,9 @@ function showInbox(data,append=false){
 let user
 async function init(){
  user=await api('me')
- if(user.expires)setTimeout(()=>location.replace('/'),Math.max(1000,user.expires*1000-Date.now()+1000))
+ if(user.expires)setTimeout(()=>location.replace('/start'),Math.max(1000,user.expires*1000-Date.now()+1000))
  apps=user.apps
- $('apps').textContent=apps.length?'Local apps • '+apps.join(', '):'Local launching requires the desktop companion.'
+ $('apps').textContent=apps.length?'Local apps • '+apps.join(', '):'No supported desktop apps detected.'
  $('mode').textContent='SIGNED IN • '+user.email
  const labels={read:'Read Gmail',send:'Send Gmail',busy:'Check availability',event:'Add events',photos:'Google Photos uploads',youtube:'Private YouTube uploads'}
  for(const [k,v] of Object.entries(labels)){
